@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: whatsapp-ai-companion
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PARTNER_CHAT_ID
+        sync: false
+      - key: AI_PROVIDER
+        value: openai-compatible
+      - key: AI_API_URL
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: MAX_HISTORY_MESSAGES
+        value: 12
+      - key: CHROME_EXECUTABLE_PATH
+        value: /usr/bin/chromium
